@@ -2,8 +2,7 @@
 :root { --ease: cubic-bezier(0.22, 0.8, 0.3, 1); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #07061a; font: 400 1rem/1.55 "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-:lang(ar) body, body:lang(ar) { font-family: "IBM Plex Sans Arabic", "Outfit", system-ui, sans-serif; }
+body { margin: 0; background: #fdf8f1; -webkit-font-smoothing: antialiased; }
 [dir="rtl"] .flip { transform: scaleX(-1); }
 /*
  * Alien rig animation (CLAUDE.md §12). One keyframe set per display state.
@@ -676,116 +675,117 @@ body { margin: 0; background: #07061a; font: 400 1rem/1.55 "Outfit", "IBM Plex S
   }
 }
 /*
- * Landing page: glassmorphism. Frosted, translucent panels with a bright edge
- * over slowly drifting colour glows on a night sky. Same look in light and
- * dark mode (the sky is the brand). Logical properties for Arabic.
+ * Landing page for F4mily Pocket.
+ * Mood: warm desert dusk inside a family majlis. Sand, terracotta and
+ * date-brown, a calm teal for trust, frosted "sand glass" panels.
+ * Type: Fraunces (headings) + Outfit (text); Amiri + IBM Plex Sans Arabic in
+ * Arabic. Logical properties throughout, so it mirrors in Arabic.
  */
 .lp {
-  --lp-ink: #fffaf3;
-  --lp-soft: #d9d2ff;
-  --lp-muted: #b4abd8;
-  --lp-glass: rgb(255 255 255 / 0.08);
-  --lp-glass-strong: rgb(255 255 255 / 0.13);
-  --lp-edge: rgb(255 255 255 / 0.22);
-  --lp-glow: #ffcf5c;
-  --lp-cta: linear-gradient(135deg, #ffd166, #ff9f43 55%, #ff7a5c);
+  --sand-0: #fdf8f1;
+  --sand-1: #f7ecdc;
+  --sand-2: #eedbbf;
+  --dune: #d9b98c;
+  --ink: #2b1d14;
+  --ink-soft: #4d3a2c;
+  --muted: #6e5846;
+  --terracotta: #b4512b;
+  --terracotta-deep: #93401f;
+  --saffron: #e3a13a;
+  --teal: #1c6b5f;
+  --teal-soft: #dbeee8;
+  --line: rgb(75 50 30 / 0.14);
+  --glass: rgb(255 251 245 / 0.64);
+  --radius: 26px;
+  --display: var(--font-display, "Fraunces"), Georgia, "Times New Roman", serif;
+  --text: var(--font-latin, "Outfit"), var(--font-arabic, "IBM Plex Sans Arabic"), system-ui, sans-serif;
   position: relative;
   isolation: isolate;
-  /* Keeps the nav's top margin inside the page instead of exposing the body. */
   display: flow-root;
   min-block-size: 100dvh;
   overflow-x: clip;
-  color: var(--lp-ink);
-  background: radial-gradient(120% 80% at 50% 0%, #1d1460 0%, #0d0a2e 55%, #07061a 100%);
+  color: var(--ink);
+  background: var(--sand-0);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
-
+.lp:lang(ar) {
+  --display: var(--font-arabic-display, "Amiri"), "Times New Roman", serif;
+  --text: var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Outfit"), system-ui, sans-serif;
+}
 .lp a {
   color: inherit;
+}
+.lp h1,
+.lp h2,
+.lp h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lp:lang(ar) h1,
+.lp:lang(ar) h2,
+.lp:lang(ar) h3 {
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
 }
 
 /* --------------------------------- glass --------------------------------- */
 
 .lp .glass {
-  border: 1px solid var(--lp-edge);
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04) 60%);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: var(--glass);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.25),
-    inset 0 -1px 0 rgb(255 255 255 / 0.04),
-    0 20px 50px -20px rgb(4 2 20 / 0.7);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 1px 2px rgb(96 60 30 / 0.06),
+    0 22px 48px -28px rgb(96 60 30 / 0.5);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
-
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .lp .glass {
-    background: rgb(40 30 90 / 0.85);
+    background: rgb(255 251 245 / 0.94);
   }
 }
 
-/* ---------------------------------- sky ---------------------------------- */
-
-.lp-sky {
+.lp-backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: linear-gradient(180deg, #fbf1e2 0%, #f8ead6 45%, #f2dfc5 100%);
 }
-.lp-blob {
+.lp-sun {
+  position: absolute;
+  inset-block-start: -18vh;
+  inset-inline-end: -10vw;
+  inline-size: 62vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(240 182 92 / 0.55), rgb(240 182 92 / 0) 65%);
+}
+.lp-haze {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.55;
-  animation: lp-drift 22s ease-in-out infinite alternate;
+  filter: blur(80px);
 }
-.lp-blob.a {
-  inset-block-start: -10%;
-  inset-inline-start: -8%;
-  inline-size: 46vw;
-  block-size: 46vw;
-  background: #7c4dff;
+.lp-haze.a {
+  inset-block-end: -20vh;
+  inset-inline-start: -15vw;
+  inline-size: 55vw;
+  aspect-ratio: 1;
+  background: rgb(196 98 58 / 0.22);
 }
-.lp-blob.b {
-  inset-block-start: 20%;
-  inset-inline-end: -12%;
+.lp-haze.b {
+  inset-block-start: 40vh;
+  inset-inline-end: -20vw;
   inline-size: 40vw;
-  block-size: 40vw;
-  background: #ff5fa2;
-  animation-duration: 26s;
-}
-.lp-blob.c {
-  inset-block-end: -18%;
-  inset-inline-start: 20%;
-  inline-size: 50vw;
-  block-size: 40vw;
-  background: #18c7b0;
-  opacity: 0.4;
-  animation-duration: 30s;
-}
-.lp-blob.d {
-  inset-block-start: 45%;
-  inset-inline-start: -10%;
-  inline-size: 30vw;
-  block-size: 30vw;
-  background: #ffb238;
-  opacity: 0.35;
-  animation-duration: 24s;
-}
-.lp-stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-    radial-gradient(1px 1px at 28% 72%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 44% 34%, #fff, transparent),
-    radial-gradient(1px 1px at 63% 12%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 78% 64%, #fff, transparent),
-    radial-gradient(1px 1px at 90% 28%, #fff, transparent),
-    radial-gradient(1px 1px at 8% 88%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 55% 92%, #fff, transparent);
-  background-size: 520px 520px;
-  opacity: 0.7;
-  animation: lp-twinkle 5s ease-in-out infinite alternate;
+  aspect-ratio: 1;
+  background: rgb(28 107 95 / 0.12);
 }
 
 /* ---------------------------------- nav ---------------------------------- */
@@ -797,83 +797,82 @@ body { margin: 0; background: #07061a; font: 400 1rem/1.55 "Outfit", "IBM Plex S
   display: flex;
   align-items: center;
   gap: 18px;
-  inline-size: min(1180px, calc(100% - 32px));
+  inline-size: min(1120px, calc(100% - 32px));
   margin: 14px auto 0;
-  padding: 10px 12px 10px 18px;
+  padding: 8px 8px 8px 16px;
   border-radius: 999px;
 }
 .lp-brand {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
   text-decoration: none;
 }
-.lp .logo {
+.lp-logo {
   display: inline-grid;
   place-items: center;
   inline-size: 34px;
   block-size: 34px;
   border-radius: 11px;
-  background: var(--lp-cta);
-  color: #2a1406;
-  font-weight: 800;
+  background: var(--terracotta);
+  color: var(--sand-0);
+  font-family: var(--text);
   font-size: 0.85rem;
+  font-weight: 700;
 }
 .lp-nav nav {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   margin-inline: auto;
 }
 .lp-nav nav a {
   padding: 8px 14px;
   border-radius: 999px;
-  color: var(--lp-soft);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
 }
 .lp-nav nav a:hover {
-  background: var(--lp-glass-strong);
-  color: var(--lp-ink);
+  background: rgb(255 255 255 / 0.7);
+  color: var(--ink);
 }
 .lp-nav-end {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .lp-lang {
   display: flex;
   padding: 3px;
   border-radius: 999px;
-  background: rgb(0 0 0 / 0.2);
+  background: rgb(75 50 30 / 0.07);
 }
-.lp-lang button {
-  min-inline-size: 36px;
-  min-block-size: 32px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--lp-soft);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
+.lp-lang button,
 .lp-lang a {
   display: grid;
   place-items: center;
   min-inline-size: 36px;
   min-block-size: 32px;
+  border: 0;
   border-radius: 999px;
-  color: var(--lp-soft);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
 }
-.lp-lang a[aria-current="true"],
-.lp-lang button[aria-pressed="true"] {
-  background: var(--lp-ink);
-  color: #1b1240;
+.lp-lang button[aria-pressed="true"],
+.lp-lang a[aria-current="true"] {
+  background: var(--sand-0);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(75 50 30 / 0.15);
 }
 
 /* -------------------------------- buttons -------------------------------- */
@@ -882,60 +881,55 @@ body { margin: 0; background: #07061a; font: 400 1rem/1.55 "Outfit", "IBM Plex S
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-block-size: 54px;
+  gap: 8px;
+  min-block-size: 52px;
   padding: 0 26px;
   border: 0;
   border-radius: 999px;
-  background: var(--lp-cta);
-  color: #2a1406;
+  background: var(--terracotta);
+  color: var(--sand-0);
   font: inherit;
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 12px 40px -10px #ff9f43cc, inset 0 -3px 0 rgb(0 0 0 / 0.12);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+  box-shadow: 0 10px 24px -12px rgb(147 64 31 / 0.7);
+  transition: background 0.2s, transform 0.2s;
 }
 .lp-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 50px -10px #ff9f43, inset 0 -3px 0 rgb(0 0 0 / 0.12);
+  background: var(--terracotta-deep);
+  transform: translateY(-1px);
+}
+.lp-btn.small {
+  white-space: nowrap;
+  min-block-size: 40px;
+  padding: 0 18px;
+  font-size: 0.92rem;
 }
 .lp-btn.soon {
-  border: 1px solid var(--lp-edge);
-  background: var(--lp-glass-strong);
-  color: var(--lp-ink);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  background: var(--sand-2);
+  color: var(--ink-soft);
+  box-shadow: none;
   cursor: default;
 }
 .lp-btn.soon:hover {
   transform: none;
 }
-.lp-preview-tag {
-  margin-inline-start: 4px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--lp-cta);
-  color: #2a1406;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-.lp-btn.small {
-  min-block-size: 40px;
-  padding: 0 18px;
-  font-size: 0.95rem;
-}
-.lp-btn.ghost {
-  border: 1px solid var(--lp-edge);
-  background: var(--lp-glass);
-  color: var(--lp-ink);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
-  backdrop-filter: blur(12px);
+.lp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--terracotta-deep) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
 }
 .lp-btn:focus-visible,
-.lp-nav a:focus-visible,
-.lp-lang button:focus-visible {
-  outline: 3px solid #fff;
+.lp-link:focus-visible,
+.lp a:focus-visible,
+.lp button:focus-visible {
+  outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
 
@@ -943,386 +937,496 @@ body { margin: 0; background: #07061a; font: 400 1rem/1.55 "Outfit", "IBM Plex S
 
 .lp-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
   align-items: center;
-  inline-size: min(1180px, calc(100% - 32px));
-  min-block-size: calc(100dvh - 90px);
+  inline-size: min(1120px, calc(100% - 32px));
   margin: 0 auto;
-  padding-block: 40px 60px;
+  padding-block: 72px 88px;
 }
 .lp-kicker {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin: 0 0 20px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  color: var(--lp-soft);
-  font-size: 0.92rem;
-  font-weight: 500;
+  margin: 0 0 18px;
+  color: var(--terracotta-deep);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
-.lp-dot {
+.lp-kicker::before {
+  content: "";
   inline-size: 8px;
   block-size: 8px;
   border-radius: 50%;
-  background: #5fffc4;
-  box-shadow: 0 0 12px #5fffc4;
-  animation: lp-pulse 2s ease-in-out infinite;
+  background: var(--saffron);
+}
+.lp-tag {
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 .lp-hero h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  background: linear-gradient(120deg, #fff 30%, #ffd9a8 60%, #ffa3d0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-[dir="rtl"] .lp-hero h1 {
-  letter-spacing: 0;
-  line-height: 1.2;
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
 }
 .lp-lead {
-  max-inline-size: 36rem;
-  margin: 22px 0 30px;
-  color: var(--lp-soft);
+  max-inline-size: 34rem;
+  margin: 22px 0 32px;
+  color: var(--ink-soft);
   font-size: 1.15rem;
-  line-height: 1.6;
   text-wrap: pretty;
 }
 .lp-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-}
-.lp-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  max-inline-size: 520px;
-  margin: 36px 0 0;
-}
-.lp-stats div {
-  padding: 14px 16px;
-  border-radius: 20px;
-}
-.lp-stats dt {
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--lp-glow);
-}
-.lp-stats dd {
-  margin: 6px 0 0;
-  color: var(--lp-muted);
-  font-size: 0.85rem;
-  line-height: 1.35;
+  align-items: center;
+  gap: 14px 24px;
 }
 
-.lp-hero-art {
+.lp-brief {
   position: relative;
-  aspect-ratio: 1;
-  inline-size: 100%;
-  max-inline-size: 560px;
-  justify-self: center;
+  margin: 0;
+  padding: 36px 24px 0;
 }
-.lp-orb {
-  position: absolute;
-  inset: 16%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 0 80px rgb(255 207 92 / 0.18),
-    0 0 120px -10px rgb(255 190 61 / 0.45);
+.lp-brief-card {
+  position: relative;
+  z-index: 1;
+  padding: 22px 24px 24px;
+  border-radius: var(--radius);
 }
-.lp-orb-ring {
-  position: absolute;
-  inset: -9%;
-  border: 1px dashed rgb(255 255 255 / 0.22);
-  border-radius: 50%;
-  animation: lp-spin 60s linear infinite;
-}
-.lp-noor {
-  inline-size: 62%;
-}
-.lp-orbiter {
-  position: absolute;
-  filter: drop-shadow(0 18px 24px rgb(4 2 20 / 0.5));
-  animation: lp-float 6s ease-in-out infinite;
-}
-.lp-chip {
-  position: absolute;
-  z-index: 2;
+.lp-brief-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  max-inline-size: 250px;
-  padding: 10px 14px;
-  border-radius: 16px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.3;
-  animation: lp-float 7s ease-in-out infinite;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--line);
 }
-.lp-chip svg {
-  flex: none;
-  color: #5fffc4;
+.lp-brief-head strong {
+  display: block;
+  font-size: 0.95rem;
+}
+.lp-muted {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.lp-brief-noor {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 14px;
+  background: #fde9bf;
+}
+.lp-brief-greeting {
+  margin: 16px 0 10px;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.lp-brief-lines {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-brief-lines li {
+  position: relative;
+  padding-inline-start: 18px;
+  color: var(--ink-soft);
+}
+.lp-brief-lines li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.65em;
+  inset-inline-start: 2px;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--dune);
+}
+.lp-brief-lines li.waiting {
+  margin-block-start: 4px;
+  padding: 10px 12px 10px 30px;
+  border-radius: 14px;
+  background: #fbe5d8;
+  color: var(--ink);
+  font-weight: 500;
+}
+[dir="rtl"] .lp-brief-lines li.waiting {
+  padding: 10px 30px 10px 12px;
+}
+.lp-brief-lines li.waiting::before {
+  inset-block-start: 1.05em;
+  inset-inline-start: 13px;
+  background: var(--terracotta);
+}
+.lp-brief-actions {
+  display: flex;
+  gap: 8px;
+  margin-block-start: 16px;
+}
+.lp-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgb(75 50 30 / 0.07);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.lp-pill.primary {
+  background: var(--teal);
+  color: #fff;
+}
+.lp-brief-cast span {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(0 12px 14px rgb(96 60 30 / 0.25));
+}
+.lp-brief-cast .huda {
+  inset-block-end: 6px;
+  inset-inline-start: -28px;
+  inline-size: 96px;
+}
+.lp-brief-cast .josephine {
+  inset-block-start: -18px;
+  inset-inline-end: -6px;
+  inline-size: 88px;
+}
+.lp-brief figcaption {
+  margin-block-start: 18px;
+  padding-inline-start: 72px;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 /* -------------------------------- sections -------------------------------- */
 
 .lp-section {
-  inline-size: min(1180px, calc(100% - 32px));
+  inline-size: min(1120px, calc(100% - 32px));
   margin: 0 auto;
-  padding-block: 70px;
-  scroll-margin-block-start: 80px;
+  padding-block: 72px;
+  scroll-margin-block-start: 90px;
 }
 .lp-head {
-  max-inline-size: 44rem;
-  margin: 0 auto 40px;
+  max-inline-size: 40rem;
+  margin: 0 auto 44px;
   text-align: center;
 }
 .lp-head h2,
-.lp-panel h2,
-.lp-cta h2 {
+.lp-care h2,
+.lp-also h2,
+.lp-close h2 {
   margin: 0;
-  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 .lp-head p {
-  margin: 14px 0 0;
-  color: var(--lp-soft);
-  font-size: 1.08rem;
-  line-height: 1.6;
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
 }
 
 .lp-reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-  transition-delay: calc(var(--i, 0) * 0.08s);
+  transform: translateY(16px);
+  transition: opacity 0.9s var(--ease, ease), transform 0.9s var(--ease, ease);
 }
 .lp-reveal.in {
   opacity: 1;
   transform: none;
 }
 
-/* cast */
+/* a day: a calm vertical timeline */
+.lp-day {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  max-inline-size: 820px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.lp-day::before {
+  content: "";
+  position: absolute;
+  inset-block: 18px 18px;
+  inset-inline-start: 88px;
+  inline-size: 2px;
+  background: linear-gradient(var(--dune), rgb(217 185 140 / 0.2));
+}
+.lp-moment {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+.lp-time {
+  position: relative;
+  padding-block-start: 18px;
+  color: var(--terracotta-deep);
+  font-family: var(--font-display, "Fraunces"), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.lp-time::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline-end: -23px;
+  inline-size: 12px;
+  block-size: 12px;
+  border: 3px solid var(--sand-0);
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+.lp-moment-body {
+  position: relative;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+}
+.lp-moment-who {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 16px;
+  display: flex;
+}
+.lp-moment-who span {
+  inline-size: 40px;
+  margin-inline-start: -8px;
+}
+.lp-moment-body h3 {
+  margin: 0 0 6px;
+  padding-inline-end: 140px;
+  font-size: 1.3rem;
+}
+.lp-moment-body p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.lp-you {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 12px !important;
+  color: var(--teal) !important;
+  font-weight: 600;
+}
+
+/* trust: who sees what */
+.lp-trust {
+  padding: 10px 28px 28px;
+  border-radius: 30px;
+}
+.lp-who {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.lp-who th,
+.lp-who td {
+  padding: 16px 12px;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+.lp-who thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.lp-who tbody th {
+  inline-size: 40%;
+  font-weight: 500;
+}
+.lp-who td {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.lp-who td svg {
+  margin-inline-end: 6px;
+  vertical-align: -2px;
+}
+.lp-who td.yes {
+  color: var(--teal);
+  font-weight: 600;
+}
+.lp-who td.no {
+  color: var(--muted);
+}
+.lp-who td.onlyWorker,
+.lp-who td.ifShared,
+.lp-who td.ownTasks {
+  color: var(--ink);
+  font-weight: 500;
+}
+.lp-promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-block-start: 26px;
+}
+.lp-promises h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+.lp-promises p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+/* companions on a majlis carpet */
+.lp-carpet {
+  position: relative;
+}
+/* The carpet sits behind the companions' feet and names; descriptions read below it on sand. */
+.lp-carpet::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 3.4rem;
+  z-index: -1;
+  block-size: 66px;
+  border-radius: 18px;
+  /* Al Sadu weave: red, cream and dark bands with a zigzag at each edge. */
+  background:
+    linear-gradient(135deg, transparent 40%, #f4e2c2 40% 60%, transparent 60%) 0 6px / 14px 8px repeat-x,
+    linear-gradient(135deg, transparent 40%, #f4e2c2 40% 60%, transparent 60%) 0 52px / 14px 8px repeat-x,
+    linear-gradient(#9c3a2a 0 16px, #2e1d16 16px 18px, #b84a33 18px 48px, #2e1d16 48px 50px, #9c3a2a 50px);
+}
 .lp-cast {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.lp-cast-card {
+.lp-cast li {
   display: grid;
   justify-items: center;
-  gap: 4px;
-  padding: 18px 10px 20px;
-  border-radius: 26px;
+  align-content: end;
   text-align: center;
-  transition: transform 0.3s var(--ease), background 0.3s;
-}
-.lp-cast-card:hover {
-  transform: translateY(-8px);
-}
-.lp-cast-card.noor {
-  background: linear-gradient(150deg, rgb(255 207 92 / 0.28), rgb(255 255 255 / 0.05) 70%);
 }
 .lp-cast-art {
-  inline-size: 100%;
-  max-inline-size: 130px;
+  inline-size: min(120px, 100%);
 }
-.lp-cast-card strong {
-  font-size: 1.15rem;
+.lp-cast li.noor .lp-cast-art {
+  inline-size: min(132px, 100%);
 }
-.lp-cast-card span {
-  color: var(--lp-muted);
+.lp-cast strong {
+  margin-block-start: 2px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgb(253 248 241 / 0.94);
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+.lp-cast strong {
+  position: relative;
+  margin-block-end: 12px;
+}
+.lp-cast li > span:last-child {
+  display: block;
+  block-size: 2.6rem;
+  padding: 0 4px;
+  color: var(--muted);
   font-size: 0.82rem;
-  line-height: 1.35;
+  line-height: 1.3rem;
 }
 
-/* features */
-.lp-features {
+/* fair to staff */
+.lp-care {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.lp-feature {
-  position: relative;
-  overflow: hidden;
-  padding: 26px;
-  border-radius: 28px;
-  transition: transform 0.3s var(--ease);
-}
-.lp-feature::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -40%;
-  inset-inline-end: -30%;
-  inline-size: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--tint);
-  filter: blur(50px);
-  opacity: 0.28;
-  transition: opacity 0.3s;
-}
-.lp-feature:hover {
-  transform: translateY(-6px);
-}
-.lp-feature:hover::before {
-  opacity: 0.5;
-}
-.lp-feature-icon {
-  display: grid;
-  place-items: center;
-  inline-size: 52px;
-  block-size: 52px;
-  margin-block-end: 18px;
-  border: 1px solid var(--lp-edge);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--tint) 25%, transparent);
-  color: color-mix(in srgb, var(--tint) 60%, #fff);
-}
-.lp-feature h3,
-.lp-step h3 {
-  margin: 0 0 8px;
-  font-size: 1.2rem;
-}
-.lp-feature p,
-.lp-step p {
-  margin: 0;
-  color: var(--lp-soft);
-  line-height: 1.55;
-}
-
-/* how it works */
-.lp-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-.lp-step {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  padding: 28px 24px;
-  border-radius: 28px;
-  text-align: center;
-}
-.lp-step-num {
-  position: absolute;
-  inset-block-start: 18px;
-  inset-inline-start: 18px;
-  display: grid;
-  place-items: center;
-  inline-size: 38px;
-  block-size: 38px;
-  border-radius: 50%;
-  background: var(--lp-cta);
-  color: #2a1406;
-  font-weight: 800;
-}
-.lp-step-art {
-  inline-size: 140px;
-  margin-block-end: 8px;
-}
-
-/* care and privacy */
-.lp-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-.lp-panel {
-  position: relative;
-  padding: 34px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 40px 44px;
   border-radius: 32px;
 }
-.lp-panel h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-}
-.lp-panel-lead {
-  margin: 10px 0 0;
-  color: var(--lp-soft);
-}
-.lp-panel-art {
+.lp-care-art {
   position: relative;
-  float: inline-end;
-  inline-size: 110px;
-  margin-block: -8px 8px;
-  margin-inline: 12px -6px;
 }
 .lp-moon {
   position: absolute;
-  inset-block-start: -4px;
-  inset-inline-start: -14px;
-  color: #ffe7a3;
-  filter: drop-shadow(0 0 12px #ffe7a3);
+  inset-block-start: -8px;
+  inset-inline-end: 6px;
+  color: var(--saffron);
 }
-.lp-checks {
-  clear: both;
+.lp-care-lead {
+  margin: 8px 0 18px;
+  color: var(--terracotta-deep);
+  font-weight: 600;
+}
+.lp-list {
   display: grid;
-  gap: 14px;
-  margin: 26px 0 0;
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.lp-checks li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  line-height: 1.5;
+.lp-list li {
+  position: relative;
+  padding-inline-start: 22px;
+  color: var(--ink-soft);
 }
-.lp-checks svg {
-  flex: none;
-  margin-block-start: 2px;
-  color: #5fffc4;
+.lp-list li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.6em;
+  inset-inline-start: 0;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+  background: var(--terracotta);
+  transform: rotate(45deg);
+}
+.lp-list.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 40px;
+}
+.lp-also {
+  max-inline-size: 900px;
+  padding-block-start: 30px;
+}
+.lp-also h2 {
+  margin-block-end: 22px;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
 }
 
-/* CTA */
-.lp-cta {
+/* close */
+.lp-close {
   display: grid;
   justify-items: center;
-  gap: 14px;
-  padding: 50px 24px;
-  border-radius: 40px;
+  gap: 12px;
   text-align: center;
-  background: linear-gradient(150deg, rgb(255 190 61 / 0.22), rgb(255 95 162 / 0.12) 50%, rgb(255 255 255 / 0.05));
 }
-.lp-cta p {
-  margin: 0 0 8px;
-  color: var(--lp-soft);
-  font-size: 1.1rem;
-}
-.lp-cta-cast {
+.lp-close-cast {
   display: flex;
-  gap: 8px;
-  margin-block-end: 6px;
+  align-items: flex-end;
+  gap: 4px;
 }
-.lp-cta-cast .alien {
-  inline-size: 92px;
+.lp-close-cast .alien {
+  inline-size: 80px;
+}
+.lp-close-cast .alien:nth-child(2) {
+  inline-size: 104px;
+}
+.lp-close p {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
 }
 
 .lp-footer {
@@ -1330,24 +1434,25 @@ body { margin: 0; background: #07061a; font: 400 1rem/1.55 "Outfit", "IBM Plex S
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 18px;
-  padding: 30px 16px 40px;
-  color: var(--lp-muted);
+  gap: 10px 18px;
+  padding: 26px 16px 40px;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
   font-size: 0.9rem;
+}
+
+.lp .sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ------------------------------- responsive ------------------------------- */
 
-@media (max-width: 1040px) {
-  .lp-cast {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .lp-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .lp-nav nav {
     display: none;
   }
@@ -1356,73 +1461,130 @@ body { margin: 0; background: #07061a; font: 400 1rem/1.55 "Outfit", "IBM Plex S
   }
   .lp-hero {
     grid-template-columns: 1fr;
-    min-block-size: 0;
-    padding-block-start: 30px;
+    gap: 40px;
+    padding-block: 44px 56px;
   }
-  .lp-hero-art {
-    max-inline-size: 440px;
-  }
-  .lp-steps,
-  .lp-split {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .lp-nav {
-    padding-inline-start: 12px;
-  }
-  .lp-brand span:last-child {
-    display: none;
+  .lp-brief {
+    max-inline-size: 520px;
   }
   .lp-cast {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-block-end: 8px;
+    scroll-snap-type: x mandatory;
   }
-  .lp-features {
-    grid-template-columns: 1fr;
+  .lp-cast li {
+    flex: 0 0 130px;
+    scroll-snap-align: start;
   }
-  .lp-stats dt {
-    font-size: 1.4rem;
+}
+
+@media (max-width: 720px) {
+  .lp {
+    font-size: 1rem;
   }
-  .lp-orbiter {
-    scale: 0.7;
-  }
-  .lp-chip {
-    max-inline-size: 170px;
-    font-size: 0.75rem;
-    padding: 8px 10px;
-  }
-  .lp-panel {
-    padding: 26px 22px;
-  }
-  .lp-panel-art {
-    inline-size: 84px;
-  }
-  .lp-cta-cast .alien {
-    inline-size: 64px;
+  .lp-brand span:last-child {
+    font-size: 1.05rem;
   }
   .lp-section {
-    padding-block: 50px;
+    padding-block: 52px;
+  }
+  .lp-day::before {
+    inset-inline-start: 6px;
+  }
+  .lp-moment {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-inline-start: 26px;
+  }
+  .lp-time {
+    padding: 0;
+    text-align: start;
+    font-size: 1.2rem;
+  }
+  .lp-time::after {
+    inset-block-start: 6px;
+    inset-inline-start: -26px;
+    inset-inline-end: auto;
+  }
+  .lp-moment-body h3 {
+    padding-inline-end: 0;
+    margin-block-start: 44px;
+  }
+  .lp-trust {
+    padding: 8px 18px 22px;
+  }
+  .lp-who thead {
+    display: none;
+  }
+  .lp-who,
+  .lp-who tbody,
+  .lp-who tr,
+  .lp-who th,
+  .lp-who td {
+    display: block;
+    inline-size: auto;
+  }
+  .lp-who tr {
+    padding-block: 14px;
+    border-block-end: 1px solid var(--line);
+  }
+  .lp-who th,
+  .lp-who td {
+    padding: 3px 0;
+    border: 0;
+  }
+  .lp-who tbody th {
+    inline-size: auto;
+    margin-block-end: 6px;
+    font-size: 1.02rem;
+  }
+  .lp-who td {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lp-who td::before {
+    content: attr(data-label);
+    min-inline-size: 7.5rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .lp-promises,
+  .lp-list.two {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .lp-care {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 28px 22px;
+  }
+  .lp-care-art {
+    inline-size: 130px;
+  }
+  .lp-brief {
+    padding-inline: 6px;
+  }
+  .lp-brief-cast .huda {
+    inline-size: 72px;
+    inset-inline-start: -10px;
+    inset-block-end: 16px;
+  }
+  .lp-brief-cast .josephine {
+    inline-size: 66px;
+  }
+  .lp-brief figcaption {
+    padding-inline-start: 64px;
   }
 }
 
-/* -------------------------------- keyframes ------------------------------- */
-
-@keyframes lp-drift {
-  to { transform: translate(6vw, 4vh) scale(1.15); }
-}
-@keyframes lp-twinkle {
-  to { opacity: 0.35; }
-}
-@keyframes lp-pulse {
-  50% { opacity: 0.4; }
-}
-@keyframes lp-spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes lp-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -12px; }
+@media (max-width: 480px) {
+  /* The hero has the main button; the nav keeps the name and language. */
+  .lp-nav .lp-btn.small {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
